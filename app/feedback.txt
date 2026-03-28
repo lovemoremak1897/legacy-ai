@@ -1,0 +1,41 @@
+@app.get("/feedback")
+def feedback(user_id: str, db: Session = Depends(get_db)):
+    try:
+        pending_tasks = db.query(Task).filter(
+            Task.user_id == user_id,
+            Task.status != "done"
+        ).count()
+    except Exception:
+        pending_tasks = 0
+
+    try:
+        expenses = db.query(BudgetEntry).filter(
+            BudgetEntry.user_id == user_id
+        ).all()
+
+        total_spent = sum([
+            e.amount for e in expenses
+            if getattr(e, "entry_type", getattr(e, "type", "")) == "expense"
+        ])
+    except Exception:
+        total_spent = 0
+
+    feedback = []
+
+    if pending_tasks > 5:
+        feedback.append("Too many pending tasks — focus and close items.")
+
+    if total_spent > 50:
+        feedback.append("Spending is rising — control non-essential expenses.")
+
+    if pending_tasks == 0:
+        feedback.append("No pending tasks — good execution.")
+
+    if not feedback:
+        feedback.append("Stable performance — maintain discipline.")
+
+    return {
+        "pending_tasks": pending_tasks,
+        "total_spent": total_spent,
+        "feedback": feedback
+    }

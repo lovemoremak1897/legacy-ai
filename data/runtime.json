@@ -1,0 +1,725 @@
+{
+  "tasks": [],
+  "reminders": [],
+  "jobs": [],
+  "logs": [
+    {
+      "id": "71b909ff-c519-45a7-b590-f7332a37ec32",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy",
+      "time": "2026-03-25T03:53:40.329331"
+    },
+    {
+      "id": "17425ec2-6660-4165-91e5-faed988110ea",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Welcome back",
+      "time": "2026-03-25T04:08:40.928732"
+    },
+    {
+      "id": "b04ef965-e533-4226-a30f-38a1307f62cf",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Welcome back",
+      "time": "2026-03-25T04:09:03.182219"
+    },
+    {
+      "id": "4cc9f01c-2034-4958-822a-72df59f7b254",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Welcome back",
+      "time": "2026-03-25T04:09:27.001175"
+    },
+    {
+      "id": "8c3be5b6-de13-4755-8813-ac32da22f17f",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Welcome back",
+      "time": "2026-03-25T04:09:59.718185"
+    },
+    {
+      "id": "f3fb3537-c55d-4395-9fd9-15b1d3ff05ae",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Welcome back",
+      "time": "2026-03-25T04:10:21.493789"
+    },
+    {
+      "id": "af816b15-1598-4c21-a3bf-e139628cca45",
+      "user_id": "263773494085",
+      "event": "proactive_enabled_whatsapp",
+      "detail": "263773494085",
+      "time": "2026-03-25T04:11:17.697339"
+    },
+    {
+      "id": "4a063ca6-3495-4588-af0c-a01e866fda08",
+      "user_id": "263773494085",
+      "event": "proactive_sent",
+      "detail": "morning",
+      "time": "2026-03-25T04:12:00.223261"
+    },
+    {
+      "id": "1d9b5a81-353d-4fb2-ab84-cfab6a57cef5",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Yes will update u soon",
+      "time": "2026-03-25T04:14:30.552361"
+    },
+    {
+      "id": "68014dd4-cd47-4604-8e65-b4ab22ea1b84",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I need to take my kids to North Park school what\u2019s the quickest route",
+      "time": "2026-03-25T04:15:27.721333"
+    },
+    {
+      "id": "3378c3f7-22bb-424a-97b9-60fc6304e166",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I\u2019m in Warren park",
+      "time": "2026-03-25T04:17:49.501563"
+    },
+    {
+      "id": "6be2de9f-37d8-412b-8d8e-7f1bb91615be",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Close to Warren park police I want to avoid traffic",
+      "time": "2026-03-25T04:18:34.440772"
+    },
+    {
+      "id": "cd527b6e-6b83-4c3c-ac8d-cfefbda5504c",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I\u2019m in Warren park",
+      "time": "2026-03-25T04:19:22.484235"
+    },
+    {
+      "id": "9af5ad63-7622-433f-87b5-2e63ac715901",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Close to Warren park police I want to avoid traffic",
+      "time": "2026-03-25T04:19:57.874214"
+    },
+    {
+      "id": "399464a3-deba-431b-ad0c-d095f8deb6c3",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I\u2019m in Warren park",
+      "time": "2026-03-25T04:20:35.884731"
+    },
+    {
+      "id": "445e7e3f-6ff1-4162-9407-be3c8809663c",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Close to Warren park police I want to avoid traffic",
+      "time": "2026-03-25T04:21:19.721660"
+    },
+    {
+      "id": "3e809950-6cbb-4895-b067-1f624e918589",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I\u2019m in Warren park",
+      "time": "2026-03-25T04:21:51.458051"
+    },
+    {
+      "id": "4da7ff7d-49a0-41c8-bb93-81542ac614ca",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Close to Warren park police I want to avoid traffic",
+      "time": "2026-03-25T04:22:20.859243"
+    },
+    {
+      "id": "19a9b94a-426a-4865-8faf-8c297e43180a",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I\u2019m in Warren park",
+      "time": "2026-03-25T04:22:56.473078"
+    },
+    {
+      "id": "15b0b448-eb68-46c4-a617-747b1190bd3a",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Close to Warren park police I want to avoid traffic",
+      "time": "2026-03-25T04:23:36.240537"
+    },
+    {
+      "id": "c7bdc14b-a752-4d44-a134-2e7c4f2c595d",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I\u2019m driving how can I go to Mt Pleasant with my kids on foot",
+      "time": "2026-03-25T04:24:17.650039"
+    },
+    {
+      "id": "f0dc0a41-15bb-4f60-bfc2-c5b0498e15e9",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Really",
+      "time": "2026-03-25T04:24:40.994557"
+    },
+    {
+      "id": "1041701c-235d-47a7-82f2-ebeb1a5b8b17",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Really",
+      "time": "2026-03-25T04:25:09.846509"
+    },
+    {
+      "id": "d90c02bc-7a26-4f9b-8f7f-84088251858d",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Really",
+      "time": "2026-03-25T04:25:42.312683"
+    },
+    {
+      "id": "1a5203f2-3238-43ff-9a62-826e9ecb42be",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Really",
+      "time": "2026-03-25T04:25:53.122539"
+    },
+    {
+      "id": "06c97478-ccc7-49e9-8366-a198b407137f",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "No food now please",
+      "time": "2026-03-25T04:26:08.589854"
+    },
+    {
+      "id": "56f249af-f81d-4c4c-999e-1d5b892c156e",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Really",
+      "time": "2026-03-25T04:26:35.127877"
+    },
+    {
+      "id": "309ed5ff-773e-4b57-9aca-c9f196bb0f3e",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "No food now please",
+      "time": "2026-03-25T04:27:02.788821"
+    },
+    {
+      "id": "73a286bb-e5cc-4cb6-9434-8cc902e26b39",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I\u2019m in Warren park",
+      "time": "2026-03-25T04:27:23.497702"
+    },
+    {
+      "id": "3b493da9-7f12-4403-80f3-8ad96dbdd8b1",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "No food now please",
+      "time": "2026-03-25T04:27:35.597506"
+    },
+    {
+      "id": "39786d3a-ab8e-448a-a239-621674c2436e",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "No food now please",
+      "time": "2026-03-25T04:28:11.921483"
+    },
+    {
+      "id": "751da8d8-cde2-4491-a325-807d86d16e86",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Close to Warren park police I want to avoid traffic",
+      "time": "2026-03-25T04:28:58.164550"
+    },
+    {
+      "id": "8b44aa55-0894-4da0-a647-6e91f01b196b",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "No food now please",
+      "time": "2026-03-25T04:29:19.108334"
+    },
+    {
+      "id": "d2e5b1f5-cbd0-4f34-ac0e-d1763d9d4d85",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok how about a little music",
+      "time": "2026-03-25T04:29:55.002807"
+    },
+    {
+      "id": "28e290f9-8879-4379-9a44-2104eaace9de",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "No food now please",
+      "time": "2026-03-25T04:30:22.700438"
+    },
+    {
+      "id": "0b1fff5c-3d9b-4522-8a72-849fddff69a5",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok how about a little music",
+      "time": "2026-03-25T04:31:12.409920"
+    },
+    {
+      "id": "c743ee34-c34a-42a9-b91a-3d1715af7d2f",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok how about a little music",
+      "time": "2026-03-25T04:31:39.834393"
+    },
+    {
+      "id": "9df7b10c-6857-420c-9239-303440a14b39",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok how about a little music",
+      "time": "2026-03-25T04:32:19.737657"
+    },
+    {
+      "id": "d93fd887-2d71-4233-8686-0294f54adc11",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok 1 response at a time",
+      "time": "2026-03-25T04:32:32.644066"
+    },
+    {
+      "id": "cba298cb-57a9-45db-93d8-74629fe6ac67",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok 1 response at a time",
+      "time": "2026-03-25T04:32:58.965628"
+    },
+    {
+      "id": "73185323-1d44-4051-b277-f3d616c84531",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok how about a little music",
+      "time": "2026-03-25T04:33:42.774210"
+    },
+    {
+      "id": "1d15320e-58b8-4c1e-9200-8e7ea3ab5f02",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok 1 response at a time",
+      "time": "2026-03-25T04:33:54.976673"
+    },
+    {
+      "id": "408c6fd7-2ad5-4e51-83f5-4a8821b0d7ec",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok 1 response at a time",
+      "time": "2026-03-25T04:34:14.123471"
+    },
+    {
+      "id": "330e0618-d274-4268-acdd-b9113d49b027",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Really",
+      "time": "2026-03-25T04:34:28.185971"
+    },
+    {
+      "id": "623bac97-fcc1-42d3-9dc1-c059bf984641",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy music",
+      "time": "2026-03-25T04:35:09.988825"
+    },
+    {
+      "id": "ce690e22-c4ff-4ffa-802b-14986b288a41",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok 1 response at a time",
+      "time": "2026-03-25T04:35:33.869773"
+    },
+    {
+      "id": "59019b02-d7f6-4d9f-9f7c-4f8f390646cd",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy music",
+      "time": "2026-03-25T04:36:14.240380"
+    },
+    {
+      "id": "1c689760-9faf-4183-b0ac-c78a0bae88b5",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok how about a little music",
+      "time": "2026-03-25T04:36:45.468956"
+    },
+    {
+      "id": "eea3dffe-f87a-465b-9b36-c10928aaa683",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok",
+      "time": "2026-03-25T04:37:05.623906"
+    },
+    {
+      "id": "f51a9a76-0734-49fd-96f4-2abe8af0e17c",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy music",
+      "time": "2026-03-25T04:37:26.715981"
+    },
+    {
+      "id": "d95b2ac4-1cbd-48aa-aa2e-dd9939815bae",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy music",
+      "time": "2026-03-25T04:38:00.832789"
+    },
+    {
+      "id": "765ddc56-dc3c-48b4-bd10-d8f484f722e6",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy music",
+      "time": "2026-03-25T04:38:28.460314"
+    },
+    {
+      "id": "2d903ecc-9a68-4b62-a018-971f9c1797d8",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Anything you recommend",
+      "time": "2026-03-25T04:39:07.826891"
+    },
+    {
+      "id": "159e2f72-c5a7-471e-809f-bc61bf64458f",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Anything you recommend",
+      "time": "2026-03-25T04:39:44.082079"
+    },
+    {
+      "id": "31f5e61f-f3a6-4bf2-bbee-2ae419a6694d",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Anything you recommend",
+      "time": "2026-03-25T04:40:12.106735"
+    },
+    {
+      "id": "ef8afe6d-1d62-4aeb-be41-381bc32b92b5",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy music",
+      "time": "2026-03-25T04:40:50.114113"
+    },
+    {
+      "id": "8a5a846e-fbdc-4b15-ad31-05ac80cbb2cb",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Anything you recommend",
+      "time": "2026-03-25T04:41:22.247167"
+    },
+    {
+      "id": "3320856f-8a19-40de-9ca6-ed35a558c330",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Hi it\u2019s Kirstin",
+      "time": "2026-03-25T04:41:34.122386"
+    },
+    {
+      "id": "1dd7de43-f6db-4496-ad10-447dba9cb1ca",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok 1 response at a time",
+      "time": "2026-03-25T04:41:48.183346"
+    },
+    {
+      "id": "299bbfe3-ed94-42b3-a218-4c2731d27884",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Really",
+      "time": "2026-03-25T04:42:05.822225"
+    },
+    {
+      "id": "a0b8afa7-845b-407a-b6e8-3218528d827a",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Hi it\u2019s Kirstin",
+      "time": "2026-03-25T04:42:18.650901"
+    },
+    {
+      "id": "ad6267e9-0cf5-4710-b4c2-625e9ef0ddff",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Anything you recommend",
+      "time": "2026-03-25T04:42:55.794203"
+    },
+    {
+      "id": "af46bc17-80f2-45d4-a457-e0881f5f334b",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Can you give me the fastest way with no traffic to north park school from Warren park",
+      "time": "2026-03-25T04:43:30.041555"
+    },
+    {
+      "id": "b1b13805-7776-43b7-b90e-108d97cd0743",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Not music",
+      "time": "2026-03-25T04:43:47.398062"
+    },
+    {
+      "id": "9dc1d46f-b0d9-4222-b2fa-72a407319164",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Can you give me the fastest way with no traffic to north park school from Warren park",
+      "time": "2026-03-25T04:44:16.903018"
+    },
+    {
+      "id": "f00dce4b-d348-4b73-8b02-63c7a30cbca0",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Can you give me the fastest way with no traffic to north park school from Warren park",
+      "time": "2026-03-25T04:44:44.279386"
+    },
+    {
+      "id": "1d393d30-b235-4d47-9967-ce3061df6898",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Can you give me the fastest way with no traffic to north park school from Warren park",
+      "time": "2026-03-25T04:45:12.381390"
+    },
+    {
+      "id": "43aca0d3-5c68-43a7-b1c6-fd2f1e4bee08",
+      "user_id": "263773494085",
+      "event": "proactive_disabled_whatsapp",
+      "detail": "263773494085",
+      "time": "2026-03-25T04:45:14.216342"
+    },
+    {
+      "id": "daf3ea3b-f08b-4d81-adac-296559359f80",
+      "user_id": "263773494085",
+      "event": "proactive_disabled_whatsapp",
+      "detail": "263773494085",
+      "time": "2026-03-25T04:45:15.599556"
+    },
+    {
+      "id": "55b3be85-1407-4dad-b994-1c86dd0c34f0",
+      "user_id": "263773494085",
+      "event": "proactive_disabled_whatsapp",
+      "detail": "263773494085",
+      "time": "2026-03-25T04:45:17.295835"
+    },
+    {
+      "id": "9189ee0a-c0a4-4641-b9e7-5945aa2bae61",
+      "user_id": "263773494085",
+      "event": "proactive_disabled_whatsapp",
+      "detail": "263773494085",
+      "time": "2026-03-25T04:45:19.125432"
+    },
+    {
+      "id": "1576d7c5-e0a6-4895-be02-b7c422cb41bd",
+      "user_id": "263773494085",
+      "event": "proactive_disabled_whatsapp",
+      "detail": "263773494085",
+      "time": "2026-03-25T04:45:20.953735"
+    },
+    {
+      "id": "fd86f734-36c4-4c86-82d7-731668b4fbfe",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "lol for Oracle DBA jobs with visa sponsorship",
+      "time": "2026-03-25T04:46:11.693233"
+    },
+    {
+      "id": "d3db3b38-2603-47c8-ba73-3273c9b52b2a",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "lol for Oracle DBA jobs with visa sponsorship",
+      "time": "2026-03-25T04:47:10.919539"
+    },
+    {
+      "id": "a3658456-4e92-4655-83a0-26c9e7619a8c",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Can you give me the fastest way with no traffic to north park school from Warren park",
+      "time": "2026-03-25T04:47:41.865967"
+    },
+    {
+      "id": "446b26f7-c712-4902-952d-1fc451d8e229",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "lol for Oracle DBA jobs with visa sponsorship",
+      "time": "2026-03-25T04:48:49.678488"
+    },
+    {
+      "id": "72aec1dd-9212-40de-ab3c-b1c7867f2ad0",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "lol for Oracle DBA jobs with visa sponsorship",
+      "time": "2026-03-25T04:49:40.646576"
+    },
+    {
+      "id": "824a7cb7-25c9-421b-a5d6-8a8ac829f1e0",
+      "user_id": "263773494085",
+      "event": "proactive_disabled_whatsapp",
+      "detail": "263773494085",
+      "time": "2026-03-25T04:49:41.711982"
+    },
+    {
+      "id": "0d1540c3-52ce-46e5-82a7-a16d55892698",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "lol for Oracle DBA jobs with visa sponsorship",
+      "time": "2026-03-25T04:50:34.574368"
+    },
+    {
+      "id": "585e01ed-422a-4b30-a296-c62163ba4b7c",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "I want to focus on growing Veltric Solutions",
+      "time": "2026-03-25T04:51:24.733428"
+    },
+    {
+      "id": "7bb2f871-51b7-4f0e-9a78-aa55676e44fc",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "time": "2026-03-25T04:51:54.074841"
+    },
+    {
+      "id": "3de5cd62-a03d-4133-8ca8-ab38f7adea53",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "time": "2026-03-25T04:52:21.894957"
+    },
+    {
+      "id": "1360be69-ebfc-4f8e-bb15-a7d71444229d",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "time": "2026-03-25T04:52:51.278551"
+    },
+    {
+      "id": "ece5e186-b72b-4c87-b37b-892b1660acd0",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Anything you recommend",
+      "time": "2026-03-25T04:53:32.767010"
+    },
+    {
+      "id": "96620b85-16d9-479b-a25e-c3a2d80e175a",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "lol for Oracle DBA jobs with visa sponsorship",
+      "time": "2026-03-25T04:54:28.492129"
+    },
+    {
+      "id": "adf29d51-e155-4f4d-a5b4-ba689c2f7c81",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "time": "2026-03-25T04:54:56.337204"
+    },
+    {
+      "id": "84c83084-3860-4819-83dc-2ae5fd53cc6d",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy how do I make an air conditioner",
+      "time": "2026-03-25T04:56:15.687842"
+    },
+    {
+      "id": "66e2a5be-9eac-47d5-a5aa-b66ac41bf120",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "time": "2026-03-25T04:56:44.797803"
+    },
+    {
+      "id": "efbe5b39-7cb2-4c4e-bdc4-ee6e5200ffa3",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Hi it\u2019s Kirstin",
+      "time": "2026-03-25T04:56:58.050908"
+    },
+    {
+      "id": "7cf43ed1-e52f-41c3-9b85-bc4f095eaa6b",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Ok 1 response at a time",
+      "time": "2026-03-25T05:01:08.967341"
+    },
+    {
+      "id": "2556f3a0-1c5c-4c9d-b3ee-735597b04dcb",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Legacy can I buy you a drink",
+      "time": "2026-03-25T05:05:55.922758"
+    },
+    {
+      "id": "9b52b690-47d0-4579-bb85-5f187adeecd1",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Set it once yes log it in",
+      "time": "2026-03-25T05:06:56.075594"
+    },
+    {
+      "id": "5e2c5e02-3264-4d57-97cd-13e26ece8359",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "lol",
+      "time": "2026-03-25T05:07:05.487372"
+    },
+    {
+      "id": "97a01f63-2a33-47e3-a0af-44823722620a",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Where is Mrs Legacy",
+      "time": "2026-03-25T05:08:17.925533"
+    },
+    {
+      "id": "dfbbe696-438a-4874-82f8-4b1893e4f1d0",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Who am I I",
+      "time": "2026-03-25T05:14:26.573806"
+    },
+    {
+      "id": "ec5415cb-d7a8-421f-8f6b-2538be122a9a",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Especially steaks",
+      "time": "2026-03-25T05:15:53.240464"
+    },
+    {
+      "id": "74ffd769-8cf4-419e-922c-4b56813c9033",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "Especially steaks",
+      "time": "2026-03-25T05:16:34.709617"
+    },
+    {
+      "id": "25b83870-3721-4b88-a070-301a92311fef",
+      "user_id": "263773494085",
+      "event": "whatsapp_chat",
+      "detail": "This is my cv",
+      "time": "2026-03-25T05:17:01.894898"
+    },
+    {
+      "id": "9a2e8ca8-05b3-410d-bc0f-e76f6e9d01ba",
+      "user_id": "263773494085",
+      "event": "proactive_disabled_whatsapp",
+      "detail": "263773494085",
+      "time": "2026-03-25T06:08:18.534946"
+    },
+    {
+      "id": "c7137f6c-2fae-48ff-a5c0-18d4d95b4e0a",
+      "user_id": "Lovemore",
+      "event": "budget_entry_created_api",
+      "detail": "expense:20.0:Fuel",
+      "time": "2026-03-28T06:58:53.243098"
+    }
+  ],
+  "proactive_users": [
+    {
+      "user_id": "263773494085",
+      "number": "263773494085",
+      "enabled": false,
+      "created_at": "2026-03-25T04:11:17.652648",
+      "updated_at": "2026-03-25T06:08:18.532780"
+    }
+  ],
+  "proactive_runs": [
+    {
+      "user_id": "263773494085",
+      "mode": "morning",
+      "date": "2026-03-25",
+      "created_at": "2026-03-25T04:12:00.224439"
+    }
+  ],
+  "budget_goals": []
+}

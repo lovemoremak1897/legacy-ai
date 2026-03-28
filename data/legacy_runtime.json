@@ -1,0 +1,818 @@
+{
+  "tasks": [
+    {
+      "id": "ca82baa8-4211-4aff-b9fd-85e9c12fbd76",
+      "user_id": "263773494085",
+      "title": "follow AGS",
+      "status": "pending",
+      "priority": "normal",
+      "due_date": null,
+      "created_at": "2026-03-25T00:16:16.512799"
+    }
+  ],
+  "reminders": [
+    {
+      "id": "0e1ff98e-9b1b-4d47-b59f-204c4eb75037",
+      "user_id": "263773494085",
+      "text": "call client tomorrow",
+      "when": null,
+      "status": "active",
+      "created_at": "2026-03-25T00:16:28.947964"
+    }
+  ],
+  "briefs": [],
+  "jobs": [],
+  "logs": [
+    {
+      "id": "11a59ab6-11a8-4272-909a-669f75f0d037",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T21:53:02.031999"
+    },
+    {
+      "id": "409375ff-8aeb-401a-a411-892cfef167f8",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T21:53:03.921470"
+    },
+    {
+      "id": "f7e28872-960d-4881-9288-764dc2d15623",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T21:53:05.799134"
+    },
+    {
+      "id": "59f72789-2633-40b1-a668-671564c24cde",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T21:53:09.199925"
+    },
+    {
+      "id": "72a4e417-3785-45e9-b0ee-b3ce4da9d67f",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T21:53:35.879608"
+    },
+    {
+      "id": "be667b6a-d1ae-458b-8d63-65eaaf9cb05f",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T21:53:53.758947"
+    },
+    {
+      "id": "041c18e6-a684-4537-a3d3-3eef14d0c9e9",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T21:55:44.180001"
+    },
+    {
+      "id": "32315e73-7f66-4686-a4a3-929074e78238",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T21:57:42.401594"
+    },
+    {
+      "id": "be8d33da-d308-4345-a174-2178d67f1044",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T21:57:54.891334"
+    },
+    {
+      "id": "6314fbe4-8a13-40d8-956d-a738eafdf845",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T21:58:25.371905"
+    },
+    {
+      "id": "0f033164-47d6-4b20-a1d4-ef6721d34dcd",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T21:58:26.538727"
+    },
+    {
+      "id": "ce208ef8-20c5-4bb1-99cb-390e47f671b8",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T22:01:29.913597"
+    },
+    {
+      "id": "180040d8-3382-4ada-872e-babc24847525",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "How do I grow Veltric fast",
+      "created_at": "2026-03-24T22:13:44.630751"
+    },
+    {
+      "id": "7a078184-0c4b-4e88-b581-53cc1ff30062",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "How do I grow Veltric fast",
+      "created_at": "2026-03-24T22:15:00.748289"
+    },
+    {
+      "id": "47e1307a-c694-4b27-9bee-e734341ab975",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "How do I grow Veltric fast",
+      "created_at": "2026-03-24T22:16:10.654467"
+    },
+    {
+      "id": "c891d059-6080-4828-bc99-fb9ce50ece83",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "How do I grow Veltric fast",
+      "created_at": "2026-03-24T22:17:14.060278"
+    },
+    {
+      "id": "5590d42b-1168-4725-8143-0349858c18c9",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "How do I grow Veltric fast",
+      "created_at": "2026-03-24T22:18:14.624491"
+    },
+    {
+      "id": "64d2c5c5-5977-405d-ace6-eecb7208fda7",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "How do I grow Veltric fast",
+      "created_at": "2026-03-24T22:20:04.724135"
+    },
+    {
+      "id": "00baddb8-0ae3-4632-b078-c3e4eefb1b1b",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "Veltric follow-up with AGS this week",
+      "created_at": "2026-03-24T22:20:49.401928"
+    },
+    {
+      "id": "de6b24c9-78e4-4364-a138-1bcd2b672728",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T22:23:40.427288"
+    },
+    {
+      "id": "be120f7e-a3fe-4562-9bd8-33e8cf973aa6",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T22:23:43.138502"
+    },
+    {
+      "id": "b368e7ad-dd86-44c2-bb87-73fa25f0cfad",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T22:23:46.175068"
+    },
+    {
+      "id": "bd906274-eaa4-46ea-a2cd-070db3f4e83c",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T22:24:08.141886"
+    },
+    {
+      "id": "411146c3-a4cb-487e-ad59-65e12892eb05",
+      "user_id": "263773494085",
+      "event_type": "memory_saved_whatsapp",
+      "detail": "AGS follow-up Monday",
+      "created_at": "2026-03-24T22:24:28.498232"
+    },
+    {
+      "id": "f0697970-3d2e-49bc-87df-24cb6e2eac1c",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T23:31:02.810357"
+    },
+    {
+      "id": "87983747-07ec-469a-bd5a-08f8ca9ff589",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T23:32:00.255519"
+    },
+    {
+      "id": "8b82deb0-d872-487a-a94e-00526978cafa",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T23:32:24.513600"
+    },
+    {
+      "id": "f26c2b23-51c2-4004-8f31-d2649a20ac4f",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T23:32:49.371039"
+    },
+    {
+      "id": "dbea0044-2825-41a0-906c-4ba735fb39ce",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T23:33:44.734833"
+    },
+    {
+      "id": "d94f5f10-4c71-48db-8678-d4ee49afe6e3",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T23:34:00.555046"
+    },
+    {
+      "id": "17806d61-09b4-44e8-8dcd-4dba6c660cdc",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-24T23:36:01.888023"
+    },
+    {
+      "id": "16c09feb-ea6a-4d2c-bef3-bc1491c7ee76",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Yes finally",
+      "created_at": "2026-03-25T00:08:50.552190"
+    },
+    {
+      "id": "96766b46-6fbf-495c-8659-303101af5111",
+      "user_id": "263773494085",
+      "event_type": "expense_logged_whatsapp",
+      "detail": "Spent 20 fuel",
+      "created_at": "2026-03-25T00:15:09.258623"
+    },
+    {
+      "id": "8b791018-4d0e-4a95-a439-726b60bc5a78",
+      "user_id": "263773494085",
+      "event_type": "income_logged_whatsapp",
+      "detail": "Income 500 consulting",
+      "created_at": "2026-03-25T00:15:22.305838"
+    },
+    {
+      "id": "d4e0e005-c85f-47c1-af95-4880688ab8d4",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Yes finally",
+      "created_at": "2026-03-25T00:15:47.599793"
+    },
+    {
+      "id": "0550df7e-bc05-4a09-ad74-952ff6a32f06",
+      "user_id": "263773494085",
+      "event_type": "saving_logged_whatsapp",
+      "detail": "Save 100 car",
+      "created_at": "2026-03-25T00:16:15.085549"
+    },
+    {
+      "id": "b83a32bb-a51f-43c7-a2da-459f0b1ac9f5",
+      "user_id": "263773494085",
+      "event_type": "task_created",
+      "detail": "follow AGS",
+      "created_at": "2026-03-25T00:16:16.514299"
+    },
+    {
+      "id": "2fb1bf2c-76df-42b0-9969-7a0c198a4f8a",
+      "user_id": "263773494085",
+      "event_type": "reminder_created",
+      "detail": "call client tomorrow",
+      "created_at": "2026-03-25T00:16:28.949473"
+    },
+    {
+      "id": "42da5232-0a60-4db9-a8da-5de1fe9dbaf6",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "created_at": "2026-03-25T00:18:19.124335"
+    },
+    {
+      "id": "23be5a24-406f-4f92-a77b-275ac147ac32",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "created_at": "2026-03-25T00:18:49.715901"
+    },
+    {
+      "id": "3c61b608-c79c-4a3a-8591-6365e432e1c8",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "created_at": "2026-03-25T00:19:16.584931"
+    },
+    {
+      "id": "f0d560ae-3cdf-4456-ae6a-616926048a9d",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "created_at": "2026-03-25T00:21:01.905388"
+    },
+    {
+      "id": "b98b5d8c-083c-4464-a9f1-818596e0e761",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Look on a more serious note I have to lose about 30kgs what is a reasonable time to lose",
+      "created_at": "2026-03-25T00:21:46.542681"
+    },
+    {
+      "id": "1bc52eeb-b8a6-4a45-b207-630350053042",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "created_at": "2026-03-25T00:22:25.768508"
+    },
+    {
+      "id": "d1a469ca-b8fc-4da2-a147-708f7a4f0002",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "created_at": "2026-03-25T00:23:08.272146"
+    },
+    {
+      "id": "68e373d4-27f2-42be-bff6-76042c87cd11",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I don\u2019t really know",
+      "created_at": "2026-03-25T00:30:40.712421"
+    },
+    {
+      "id": "9742ca22-6057-48b8-b5d0-2c13be5dfac7",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I get hungry quickly",
+      "created_at": "2026-03-25T00:31:23.227262"
+    },
+    {
+      "id": "0c5875e0-1fec-4eee-8819-e990ffaa615d",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I love food",
+      "created_at": "2026-03-25T00:32:10.187199"
+    },
+    {
+      "id": "d8d184ed-ff58-42f0-8723-0e305746bb8f",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I don\u2019t really know",
+      "created_at": "2026-03-25T00:33:00.935813"
+    },
+    {
+      "id": "9f22ca98-05a6-4e1c-b044-629eee2005a8",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I get hungry quickly",
+      "created_at": "2026-03-25T00:33:36.283380"
+    },
+    {
+      "id": "389f05a7-81d0-4d36-b285-89771996d58d",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I love food",
+      "created_at": "2026-03-25T00:34:22.320716"
+    },
+    {
+      "id": "99b6c40e-abe9-40ec-9761-d7381c84d545",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I don\u2019t really know",
+      "created_at": "2026-03-25T00:34:56.357272"
+    },
+    {
+      "id": "0bc44069-1306-43a0-8f19-5cf60987c536",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I love food",
+      "created_at": "2026-03-25T00:35:39.027476"
+    },
+    {
+      "id": "3f101410-ff09-438d-8f30-d462f2696e7e",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I don\u2019t really know",
+      "created_at": "2026-03-25T00:36:16.830964"
+    },
+    {
+      "id": "4aeeb66c-044d-44fd-a701-a1aa816a520e",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I love food",
+      "created_at": "2026-03-25T00:36:50.045238"
+    },
+    {
+      "id": "7e955e18-375c-4a89-bc0e-5cc9ce68b2db",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I don\u2019t really know",
+      "created_at": "2026-03-25T00:37:28.448436"
+    },
+    {
+      "id": "4b251e95-6ee5-48aa-b6c0-b9c4ec0d1bcb",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I love food",
+      "created_at": "2026-03-25T00:37:53.250415"
+    },
+    {
+      "id": "7953d24a-4700-4b48-bf5c-0701bbe81c27",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I don\u2019t really know",
+      "created_at": "2026-03-25T00:38:31.165742"
+    },
+    {
+      "id": "765a10aa-20a3-4323-9a4d-a7a1960d481d",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I get hungry quickly",
+      "created_at": "2026-03-25T00:39:08.023869"
+    },
+    {
+      "id": "50017744-bd69-4588-85c2-b0cbc0c6ffd1",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I get hungry quickly",
+      "created_at": "2026-03-25T00:39:49.405229"
+    },
+    {
+      "id": "7c018c2e-cccf-4cf9-9873-7c843aac5bd2",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Who are you really",
+      "created_at": "2026-03-25T00:40:29.319839"
+    },
+    {
+      "id": "fbec541d-e384-4bd2-9de4-cd76104ab4fe",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Who are you really",
+      "created_at": "2026-03-25T00:40:48.088422"
+    },
+    {
+      "id": "6c4c283f-fe1a-4b10-9c0e-4d9d025d585a",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I love food",
+      "created_at": "2026-03-25T00:41:08.367894"
+    },
+    {
+      "id": "3ad246a7-9986-41b7-be2e-59ed64c67393",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I get hungry quickly",
+      "created_at": "2026-03-25T00:41:34.603316"
+    },
+    {
+      "id": "6f12839c-6a62-434a-8bc6-ea9cf138d360",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Who are you really",
+      "created_at": "2026-03-25T00:42:04.283801"
+    },
+    {
+      "id": "40326794-f604-40af-b47e-f2d1fd53834b",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Who are you really",
+      "created_at": "2026-03-25T00:42:24.630124"
+    },
+    {
+      "id": "422ddffc-3265-495b-9e0d-f69668d2291c",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Who are you really",
+      "created_at": "2026-03-25T00:42:46.909925"
+    },
+    {
+      "id": "b29f6413-a01e-4b06-814c-4d42eb88f156",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I get hungry quickly",
+      "created_at": "2026-03-25T00:43:00.844474"
+    },
+    {
+      "id": "40e0b0c9-359a-4a39-bf8f-a7fa3aa4f82d",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Who are you really",
+      "created_at": "2026-03-25T00:44:52.354138"
+    },
+    {
+      "id": "8ff4a507-eb6b-4138-b816-adf682b893d1",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Legacy",
+      "created_at": "2026-03-25T00:46:18.695110"
+    },
+    {
+      "id": "64d755a9-0907-47fb-89a6-fa9b0a4be45a",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Yes finally",
+      "created_at": "2026-03-25T00:52:46.573909"
+    },
+    {
+      "id": "e6b7ef48-14aa-4c00-bb79-3a6b3dcae71c",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I want to focus on growing Veltric Solutions",
+      "created_at": "2026-03-25T00:54:06.425267"
+    },
+    {
+      "id": "e0178f22-3e23-45e2-90d8-7051746c0072",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I want to focus on growing Veltric Solutions",
+      "created_at": "2026-03-25T00:54:52.118155"
+    },
+    {
+      "id": "84083d90-2a58-451d-b71e-226cf9f8bf5b",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I want to focus on growing Veltric Solutions",
+      "created_at": "2026-03-25T00:56:22.126072"
+    },
+    {
+      "id": "bb65fcbf-19d1-4f8c-8418-5b40d3a1c591",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I want to focus on growing Veltric Solutions",
+      "created_at": "2026-03-25T00:57:31.765733"
+    },
+    {
+      "id": "d09b1469-ad9e-474e-8a25-02dcdc652925",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I want to focus on growing Veltric Solutions",
+      "created_at": "2026-03-25T00:58:38.838148"
+    },
+    {
+      "id": "2ce6009c-ca46-4f07-a548-ea8468e7361b",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "/legacy",
+      "created_at": "2026-03-25T00:59:35.076481"
+    },
+    {
+      "id": "18b192ce-2d87-4a94-a7ae-f18ff4df7549",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I want to focus on growing Veltric Solutions",
+      "created_at": "2026-03-25T01:00:26.792057"
+    },
+    {
+      "id": "1c6a8851-5de3-4290-9bd1-96ccbe129942",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "/legacy",
+      "created_at": "2026-03-25T01:01:28.675435"
+    },
+    {
+      "id": "6cf0a920-0d76-4d68-8212-0f8cd1df82fc",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "/legacy",
+      "created_at": "2026-03-25T01:02:16.079487"
+    },
+    {
+      "id": "64b46ca5-cb44-496b-88a5-f62b0d652655",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "/legacy",
+      "created_at": "2026-03-25T01:03:08.906797"
+    },
+    {
+      "id": "d813836c-965b-4042-9c86-41dcfea2b4a2",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "/legacy",
+      "created_at": "2026-03-25T01:03:54.010389"
+    },
+    {
+      "id": "ca1c8176-c0b2-431b-811c-f4bf678dd31f",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "/legacy",
+      "created_at": "2026-03-25T01:04:27.891104"
+    },
+    {
+      "id": "a1790903-8dfb-4993-be4a-a0944fd52489",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Having trouble dealing with kids what do I do",
+      "created_at": "2026-03-25T01:05:54.943021"
+    },
+    {
+      "id": "cce73580-4cf3-4cf0-bc21-ec0f294073dc",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Run Guard",
+      "created_at": "2026-03-25T01:06:54.470616"
+    },
+    {
+      "id": "0dd109cd-332a-4cf5-8a0c-a5cdb379d92c",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Run Guard",
+      "created_at": "2026-03-25T01:07:29.373840"
+    },
+    {
+      "id": "98f9a90e-8716-4754-b434-b9c1425f6c9b",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Run Guard",
+      "created_at": "2026-03-25T01:08:14.877662"
+    },
+    {
+      "id": "68a04165-3029-4009-90f4-17b36ef0b8bb",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Run Guard",
+      "created_at": "2026-03-25T01:08:53.970096"
+    },
+    {
+      "id": "369df3bd-0ae4-462c-ba22-90b4efaaf071",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Run Guard",
+      "created_at": "2026-03-25T01:09:18.572275"
+    },
+    {
+      "id": "7da949a6-3314-4235-a85e-3b5bcdc2937f",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "/legacy",
+      "created_at": "2026-03-25T01:09:51.808663"
+    },
+    {
+      "id": "9707db7a-82c4-4524-8128-368e7ea071fc",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Who are you really",
+      "created_at": "2026-03-25T01:13:46.417851"
+    },
+    {
+      "id": "dafbe589-b805-4b3b-869b-125f226e2032",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I don\u2019t really know",
+      "created_at": "2026-03-25T01:14:00.519052"
+    },
+    {
+      "id": "6d9aeed1-976c-44d8-8af2-90cd7594eec4",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Run Guard",
+      "created_at": "2026-03-25T01:14:42.200465"
+    },
+    {
+      "id": "56123e4c-ea34-4b01-9aa9-bd71bc29b637",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I get hungry quickly",
+      "created_at": "2026-03-25T01:20:11.084317"
+    },
+    {
+      "id": "a3cde42f-f92b-4c54-88df-36a167345227",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I see you are standing on business",
+      "created_at": "2026-03-25T01:30:29.418891"
+    },
+    {
+      "id": "b4bb96eb-0312-4fe1-83cf-0ecfedd73369",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Let\u2019s focus on 1 thing at a time",
+      "created_at": "2026-03-25T01:34:49.446741"
+    },
+    {
+      "id": "e8dbb82e-95a2-4fe9-b2f0-ada7d9043140",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Veltric",
+      "created_at": "2026-03-25T01:35:06.575207"
+    },
+    {
+      "id": "1cdf4afe-eba4-467d-b310-f24cea18a06c",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "What do u suggest",
+      "created_at": "2026-03-25T01:35:23.714778"
+    },
+    {
+      "id": "c5187946-0cf0-4540-9737-ead1b5a0fa25",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Veltric",
+      "created_at": "2026-03-25T01:35:52.703097"
+    },
+    {
+      "id": "6167c87b-adce-4cfa-9f9a-12bbad8e12bd",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "What do u suggest",
+      "created_at": "2026-03-25T01:36:28.093898"
+    },
+    {
+      "id": "995c61af-1c84-40ad-a4a5-bc42bcf5dfca",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Veltric",
+      "created_at": "2026-03-25T01:36:52.913944"
+    },
+    {
+      "id": "67b0fa00-b658-4a31-9568-2e883fa8ac6d",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "What do u suggest",
+      "created_at": "2026-03-25T01:37:33.544321"
+    },
+    {
+      "id": "594afeb4-70f2-4188-98fd-042a8838c94b",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Veltric",
+      "created_at": "2026-03-25T01:38:11.342845"
+    },
+    {
+      "id": "fc0191ca-6f55-4e11-8ea6-f783cbd2c9bc",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "What do u suggest",
+      "created_at": "2026-03-25T01:38:49.456570"
+    },
+    {
+      "id": "56a05076-c4c1-41a9-affe-fb52bc5ebd6f",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Veltric",
+      "created_at": "2026-03-25T01:39:21.112367"
+    },
+    {
+      "id": "82c1ed36-fc70-4d75-a2b4-f7a89ebf1a87",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "What do u suggest",
+      "created_at": "2026-03-25T01:39:55.678188"
+    },
+    {
+      "id": "118e2c64-f92a-4f6f-99c4-5c97f71a2a81",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Veltric",
+      "created_at": "2026-03-25T01:40:29.854552"
+    },
+    {
+      "id": "7baf95e2-2df2-40f6-bbf4-09c6d91aa2db",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I want to focus on growing Veltric Solutions",
+      "created_at": "2026-03-25T01:42:22.720565"
+    },
+    {
+      "id": "4e3cf398-b446-4bf8-9947-6241bb1aca44",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "What do u suggest",
+      "created_at": "2026-03-25T01:43:19.236920"
+    },
+    {
+      "id": "4b235268-0926-4233-92ff-12e9da78a539",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "What do u suggest",
+      "created_at": "2026-03-25T02:01:18.476572"
+    },
+    {
+      "id": "4591a0a1-dd75-4f23-a8e4-9391af12d3b8",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "I love food",
+      "created_at": "2026-03-25T02:07:29.818850"
+    },
+    {
+      "id": "d41fec90-a544-4fce-af39-d7615620d142",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Veltric",
+      "created_at": "2026-03-25T02:25:29.320667"
+    },
+    {
+      "id": "f1d3306c-c36c-4ebb-96dd-d04fc5ce44b7",
+      "user_id": "263773494085",
+      "event_type": "whatsapp_chat",
+      "detail": "Run Guard",
+      "created_at": "2026-03-25T02:47:43.929520"
+    }
+  ]
+}
