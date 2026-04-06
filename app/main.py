@@ -12,7 +12,8 @@ from fastapi import FastAPI, HTTPException, Query, Request
 from pydantic import BaseModel, Field
 
 from app.ai import ask_legacy
-from app.budget import add_transaction, get_transactions
+from app.budget import add_transaction, get_budget_summary, get_transactions
+from app.database import init_db
 from app.legacy_profile import LEGACY_PROFILE
 from app.memory import get_memories, save_memory
 from app.proactive import get_proactive_messages
@@ -39,7 +40,7 @@ WHATSAPP_VERIFY_TOKEN = (
     or "legacy_verify_token"
 ).strip()
 
-app = FastAPI(title="LEGACY", version="1.2.0")
+app = FastAPI(title="LEGACY", version="1.3.1")
 
 print("WHATSAPP_TOKEN loaded:", bool(WHATSAPP_TOKEN))
 print("WHATSAPP_PHONE_NUMBER_ID loaded:", bool(WHATSAPP_PHONE_NUMBER_ID))
@@ -66,6 +67,7 @@ def _empty_runtime() -> dict:
         "proactive_users": [],
         "proactive_runs": [],
         "budget_goals": [],
+        "processed_incoming_messages": [],
     }
 
 
@@ -75,8 +77,14 @@ def load_runtime() -> dict:
 
     try:
         data = json.loads(RUNTIME_FILE.read_text(encoding="utf-8"))
-        if "budget_goals" not in data:
-            data["budget_goals"] = []
+        data.setdefault("tasks", [])
+        data.setdefault("reminders", [])
+        data.setdefault("jobs", [])
+        data.setdefault("logs", [])
+        data.setdefault("proactive_users", [])
+        data.setdefault("proactive_runs", [])
+        data.setdefault("budget_goals", [])
+        data.setdefault("processed_incoming_messages", [])
         return data
     except Exception:
         return _empty_runtime()
@@ -97,6 +105,32 @@ def log_event(user_id: str, event: str, detail: str) -> None:
             "time": datetime.utcnow().isoformat(),
         }
     )
+    save_runtime(data)
+
+
+def has_processed_message(message_id: Optional[str]) -> bool:
+    if not message_id:
+        return False
+    data = load_runtime()
+    return message_id in data.get("processed_incoming_messages", [])
+
+
+def mark_message_processed(message_id: Optional[str]) -> None:
+    if not message_id:
+        return
+
+    data = load_runtime()
+    processed = data.setdefault("processed_incoming_messages", [])
+
+    if message_id in processed:
+        return
+
+    processed.append(message_id)
+
+    # prevent runtime.json from growing forever
+    if len(processed) > 2000:
+        data["processed_incoming_messages"] = processed[-2000:]
+
     save_runtime(data)
 
 
@@ -245,63 +279,66 @@ def safe_get_transactions(user_id: str, account_type: Optional[str] = None) -> l
 
 
 def calculate_budget_summary(user_id: str, account_type: Optional[str] = None) -> dict:
-    transactions = safe_get_transactions(user_id, account_type=account_type)
+    try:
+        return get_budget_summary(user_id, account_type=account_type)
+    except Exception:
+        transactions = safe_get_transactions(user_id, account_type=account_type)
 
-    income_total = 0.0
-    expense_total = 0.0
-    saving_total = 0.0
-    by_category = {}
+        income_total = 0.0
+        expense_total = 0.0
+        saving_total = 0.0
+        by_category = {}
 
-    for tx in transactions:
-        tx_type = str(tx.get("tx_type") or tx.get("type") or "").lower().strip()
-        category = str(tx.get("category") or "general").strip()
-        amount_raw = tx.get("amount", 0)
-        try:
-            amount = float(amount_raw)
-        except (TypeError, ValueError):
-            amount = 0.0
+        for tx in transactions:
+            tx_type = str(tx.get("tx_type") or tx.get("type") or "").lower().strip()
+            category = str(tx.get("category") or "general").strip()
+            amount_raw = tx.get("amount", 0)
 
-        if tx_type == "income":
-            income_total += amount
-        elif tx_type == "expense":
-            expense_total += amount
-        elif tx_type in {"saving", "savings"}:
-            saving_total += amount
+            try:
+                amount = float(amount_raw)
+            except (TypeError, ValueError):
+                amount = 0.0
 
-        if category not in by_category:
-            by_category[category] = {"income": 0.0, "expense": 0.0, "saving": 0.0}
+            if tx_type == "income":
+                income_total += amount
+            elif tx_type == "expense":
+                expense_total += amount
+            elif tx_type in {"saving", "savings"}:
+                saving_total += amount
 
-        if tx_type == "income":
-            by_category[category]["income"] += amount
-        elif tx_type == "expense":
-            by_category[category]["expense"] += amount
-        elif tx_type in {"saving", "savings"}:
-            by_category[category]["saving"] += amount
+            if category not in by_category:
+                by_category[category] = {"income": 0.0, "expense": 0.0, "saving": 0.0}
 
-    net_cashflow = income_total - expense_total
-    effective_balance = income_total - expense_total - saving_total
+            if tx_type == "income":
+                by_category[category]["income"] += amount
+            elif tx_type == "expense":
+                by_category[category]["expense"] += amount
+            elif tx_type in {"saving", "savings"}:
+                by_category[category]["saving"] += amount
 
-    top_expense_categories = sorted(
-        [
-            {"category": category, "amount": values["expense"]}
-            for category, values in by_category.items()
-            if values["expense"] > 0
-        ],
-        key=lambda x: x["amount"],
-        reverse=True,
-    )[:5]
+        net_cashflow = income_total - expense_total
+        available_balance = income_total - expense_total - saving_total
 
-    return {
-        "user_id": user_id,
-        "account_type": account_type,
-        "transaction_count": len(transactions),
-        "income_total": round(income_total, 2),
-        "expense_total": round(expense_total, 2),
-        "saving_total": round(saving_total, 2),
-        "net_cashflow": round(net_cashflow, 2),
-        "effective_balance": round(effective_balance, 2),
-        "top_expense_categories": top_expense_categories,
-    }
+        expense_categories = sorted(
+            [
+                {"category": category, "total": values["expense"]}
+                for category, values in by_category.items()
+                if values["expense"] > 0
+            ],
+            key=lambda x: x["total"],
+            reverse=True,
+        )[:5]
+
+        return {
+            "account_type": account_type or "all",
+            "transaction_count": len(transactions),
+            "income": round(income_total, 2),
+            "expenses": round(expense_total, 2),
+            "savings": round(saving_total, 2),
+            "net_cashflow": round(net_cashflow, 2),
+            "available_balance": round(available_balance, 2),
+            "expense_categories": expense_categories,
+        }
 
 
 # =========================
@@ -489,6 +526,7 @@ class ChatRequest(BaseModel):
     user_id: str
     message: str
     save_to_memory: bool = False
+    message_id: Optional[str] = None
 
 
 class MemoryCreateRequest(BaseModel):
@@ -557,7 +595,7 @@ class ProactiveStatusRequest(BaseModel):
 def home():
     return {
         "message": "LEGACY ONLINE",
-        "version": "1.2.0",
+        "version": "1.3.1",
         "time": datetime.utcnow().isoformat(),
     }
 
@@ -649,9 +687,16 @@ def jobs_list_route(user_id: str, status: Optional[str] = Query(default=None)):
 def chat(req: ChatRequest):
     text = req.message.strip()
     user_id = req.user_id
+    message_id = (req.message_id or "").strip()
 
     if not text:
         raise HTTPException(status_code=400, detail="Message cannot be empty")
+
+    if message_id and has_processed_message(message_id):
+        return {"response": "", "action": "duplicate_ignored"}
+
+    if message_id:
+        mark_message_processed(message_id)
 
     memory_content = parse_memory_command(text)
     if memory_content:
@@ -679,23 +724,14 @@ def chat(req: ChatRequest):
 
     money = parse_money_command(text)
     if money:
-        try:
-            add_transaction(
-                user_id=user_id,
-                account_type="personal",
-                tx_type=money["kind"],
-                category=money["category"],
-                amount=money["amount"],
-                note=money["note"],
-            )
-        except TypeError:
-            add_transaction(
-                user_id,
-                "personal",
-                money["kind"],
-                money["category"],
-                money["amount"],
-            )
+        add_transaction(
+            user_id=user_id,
+            account_type="personal",
+            tx_type=money["kind"],
+            category=money["category"],
+            amount=money["amount"],
+            note=money["note"],
+        )
 
         log_event(user_id, f"{money['kind']}_logged_from_chat", money["note"])
 
@@ -736,38 +772,22 @@ USER MESSAGE:
 @app.post("/budget/entry")
 def budget_add_entry(request: BudgetEntryRequest):
     tx_type = request.tx_type.lower().strip()
-    if tx_type not in {"income", "expense", "saving"}:
+    if tx_type not in {"income", "expense", "saving", "savings"}:
         raise HTTPException(status_code=400, detail="tx_type must be income, expense, or saving")
 
-    try:
-        add_transaction(
-            user_id=request.user_id,
-            account_type=request.account_type,
-            tx_type=tx_type,
-            category=request.category,
-            amount=request.amount,
-            note=request.note,
-        )
-    except TypeError:
-        add_transaction(
-            request.user_id,
-            request.account_type,
-            tx_type,
-            request.category,
-            request.amount,
-        )
+    entry = add_transaction(
+        user_id=request.user_id,
+        account_type=request.account_type,
+        tx_type=tx_type,
+        category=request.category,
+        amount=request.amount,
+        note=request.note,
+    )
 
     log_event(request.user_id, "budget_entry_created_api", f"{tx_type}:{request.amount}:{request.category}")
     return {
         "message": "Budget entry saved",
-        "entry": {
-            "user_id": request.user_id,
-            "account_type": request.account_type,
-            "tx_type": tx_type,
-            "category": request.category,
-            "amount": request.amount,
-            "note": request.note,
-        },
+        "entry": entry,
     }
 
 
@@ -801,7 +821,7 @@ def budget_goals_list(user_id: str, account_type: Optional[str] = Query(default=
     goals = list_budget_goals(user_id, account_type=account_type)
 
     summary = calculate_budget_summary(user_id, account_type=account_type)
-    saving_total = summary["saving_total"]
+    saving_total = float(summary.get("savings", 0.0))
 
     enriched_goals = []
     for goal in goals:
@@ -845,9 +865,13 @@ def daily_briefing(user_id: str):
     for reminder in reminders[:2]:
         top_priorities.append(f"Reminder: {reminder.get('text', '')}")
 
-    if budget["expense_total"] > budget["income_total"] and budget["income_total"] > 0:
+    expenses = float(budget.get("expenses", 0.0))
+    income = float(budget.get("income", 0.0))
+    savings = float(budget.get("savings", 0.0))
+
+    if expenses > income and income > 0:
         alerts.append("Expenses are higher than income.")
-    if budget["saving_total"] <= 0:
+    if savings <= 0:
         alerts.append("No savings recorded yet.")
     if not pending_tasks:
         alerts.append("No pending tasks recorded.")
@@ -974,14 +998,23 @@ async def whatsapp_webhook(request: Request):
                 messages = value.get("messages", [])
 
                 for msg in messages:
+                    msg_id = msg.get("id")
                     msg_type = msg.get("type")
+
                     if msg_type != "text":
+                        if msg_id:
+                            mark_message_processed(msg_id)
+                        continue
+
+                    if has_processed_message(msg_id):
+                        print(f"Skipping duplicate WhatsApp message: {msg_id}")
                         continue
 
                     number = msg.get("from")
                     text = msg.get("text", {}).get("body", "").strip()
 
                     if not number or not text:
+                        mark_message_processed(msg_id)
                         continue
 
                     user_id = number
@@ -991,30 +1024,35 @@ async def whatsapp_webhook(request: Request):
                         register_user(user_id, number)
                         log_event(user_id, "proactive_enabled_whatsapp", number)
                         send_whatsapp_text(number, "LEGACY proactive mode ON")
+                        mark_message_processed(msg_id)
                         continue
 
                     if text_lower == "proactive off":
                         disable_user(user_id)
                         log_event(user_id, "proactive_disabled_whatsapp", number)
                         send_whatsapp_text(number, "LEGACY proactive mode OFF")
+                        mark_message_processed(msg_id)
                         continue
 
                     if text_lower in {"morning brief", "morning briefing"}:
                         msgs = get_proactive_messages(user_id, load_runtime(), "morning")
                         for item in msgs:
                             send_whatsapp_text(number, item)
+                        mark_message_processed(msg_id)
                         continue
 
                     if text_lower in {"midday check", "midday review"}:
                         msgs = get_proactive_messages(user_id, load_runtime(), "midday")
                         for item in msgs:
                             send_whatsapp_text(number, item)
+                        mark_message_processed(msg_id)
                         continue
 
                     if text_lower in {"evening review", "evening brief", "night review"}:
                         msgs = get_proactive_messages(user_id, load_runtime(), "evening")
                         for item in msgs:
                             send_whatsapp_text(number, item)
+                        mark_message_processed(msg_id)
                         continue
 
                     if text_lower in {"commands", "help", "menu"}:
@@ -1039,6 +1077,7 @@ async def whatsapp_webhook(request: Request):
                             "jobs"
                         )
                         send_whatsapp_text(number, help_text)
+                        mark_message_processed(msg_id)
                         continue
 
                     if text_lower == "tasks":
@@ -1050,6 +1089,7 @@ async def whatsapp_webhook(request: Request):
                             for task in tasks[:10]:
                                 lines.append(f"- {task.get('title', '')}")
                             send_whatsapp_text(number, "\n".join(lines))
+                        mark_message_processed(msg_id)
                         continue
 
                     if text_lower == "reminders":
@@ -1061,6 +1101,7 @@ async def whatsapp_webhook(request: Request):
                             for reminder in reminders[:10]:
                                 lines.append(f"- {reminder.get('text', '')}")
                             send_whatsapp_text(number, "\n".join(lines))
+                        mark_message_processed(msg_id)
                         continue
 
                     if text_lower == "jobs":
@@ -1074,6 +1115,7 @@ async def whatsapp_webhook(request: Request):
                                     f"- {job.get('title', '')} | {job.get('company', '')} | {job.get('status', '')}"
                                 )
                             send_whatsapp_text(number, "\n".join(lines))
+                        mark_message_processed(msg_id)
                         continue
 
                     memory_content = parse_memory_command(text)
@@ -1081,6 +1123,7 @@ async def whatsapp_webhook(request: Request):
                         save_memory(user_id, memory_content)
                         log_event(user_id, "memory_saved_whatsapp", memory_content)
                         send_whatsapp_text(number, f"Noted. I will remember: {memory_content}")
+                        mark_message_processed(msg_id)
                         continue
 
                     reminder = parse_reminder_command(text)
@@ -1092,6 +1135,7 @@ async def whatsapp_webhook(request: Request):
                         )
                         log_event(user_id, "reminder_created_whatsapp", reminder_item["text"])
                         send_whatsapp_text(number, f"Reminder created: {reminder_item['text']}")
+                        mark_message_processed(msg_id)
                         continue
 
                     task_title = parse_task_command(text)
@@ -1099,6 +1143,7 @@ async def whatsapp_webhook(request: Request):
                         task = create_task_item(user_id=user_id, title=task_title)
                         log_event(user_id, "task_created_whatsapp", task_title)
                         send_whatsapp_text(number, f"Task created: {task['title']}")
+                        mark_message_processed(msg_id)
                         continue
 
                     job_title = parse_job_command(text)
@@ -1106,27 +1151,19 @@ async def whatsapp_webhook(request: Request):
                         job = create_job_item(user_id=user_id, title=job_title)
                         log_event(user_id, "job_saved_whatsapp", job_title)
                         send_whatsapp_text(number, f"Job saved: {job['title']}")
+                        mark_message_processed(msg_id)
                         continue
 
                     money = parse_money_command(text)
                     if money:
-                        try:
-                            add_transaction(
-                                user_id=user_id,
-                                account_type="personal",
-                                tx_type=money["kind"],
-                                category=money["category"],
-                                amount=money["amount"],
-                                note=money["note"],
-                            )
-                        except TypeError:
-                            add_transaction(
-                                user_id,
-                                "personal",
-                                money["kind"],
-                                money["category"],
-                                money["amount"],
-                            )
+                        add_transaction(
+                            user_id=user_id,
+                            account_type="personal",
+                            tx_type=money["kind"],
+                            category=money["category"],
+                            amount=money["amount"],
+                            note=money["note"],
+                        )
 
                         log_event(user_id, f"{money['kind']}_logged_whatsapp", money["note"])
 
@@ -1145,6 +1182,8 @@ async def whatsapp_webhook(request: Request):
                                 number,
                                 f"Savings logged: {money['amount']} towards {money['category']}",
                             )
+
+                        mark_message_processed(msg_id)
                         continue
 
                     memories = get_memories(user_id, limit=5)
@@ -1162,6 +1201,7 @@ USER MESSAGE:
                     reply = ask_legacy(context, memories=memories)
                     log_event(user_id, "whatsapp_chat", text)
                     send_whatsapp_text(number, reply)
+                    mark_message_processed(msg_id)
 
         return {"status": "ok"}
 
@@ -1183,4 +1223,7 @@ scheduler = LegacyScheduler(
 
 @app.on_event("startup")
 def start_scheduler():
+    print("Initializing LEGACY database.")
+    init_db()
+    print("Database ready")
     scheduler.start()

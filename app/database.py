@@ -4,12 +4,24 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-load_dotenv()
+# Only load .env locally, not on Render
+if not os.getenv("RENDER"):
+    load_dotenv()
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
+print("DATABASE_URL loaded:", bool(DATABASE_URL))
+print(
+    "DATABASE_URL looks local:",
+    ("localhost" in DATABASE_URL or "127.0.0.1" in DATABASE_URL) if DATABASE_URL else None,
+)
+print(
+    "DATABASE_URL starts with:",
+    DATABASE_URL[:80] if DATABASE_URL else "MISSING",
+)
 
 if not DATABASE_URL:
-    raise ValueError("DATABASE_URL is not set in the .env file")
+    raise ValueError("DATABASE_URL is not set")
 
 engine = create_engine(
     DATABASE_URL,
