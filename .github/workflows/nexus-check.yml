@@ -23,6 +23,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Check NEXUS Python syntax
+      - name: Install dependencies
         run: |
-          python -m compileall -q app/nexus app/main.py app/database.py
+          python -m pip install --upgrade pip
+          pip install fastapi "uvicorn[standard]" sqlalchemy "psycopg[binary]" alembic python-dotenv pydantic requests openai
+
+      - name: Check Python syntax
+        run: |
+          python -m compileall -q app
+
+      - name: Test NEXUS imports
+        run: |
+          python -c "import app.nexus.models; import app.nexus.agents; import app.nexus.router; print('VELTRIC NEXUS imports successful')"
