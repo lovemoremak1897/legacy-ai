@@ -10,6 +10,15 @@ if not os.getenv("RENDER"):
 
 DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://", "postgresql+psycopg://", 1
+    )
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://", "postgresql+psycopg://", 1
+    )
+
 print("DATABASE_URL loaded:", bool(DATABASE_URL))
 print(
     "DATABASE_URL looks local:",
