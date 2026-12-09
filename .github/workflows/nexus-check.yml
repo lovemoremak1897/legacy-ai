@@ -1,0 +1,28 @@
+
+name: VELTRIC NEXUS Python Checks
+
+on:
+  push:
+    branches:
+      - veltric-nexus-integration
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  syntax-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check NEXUS Python syntax
+        run: |
+          python -m compileall -q app/nexus app/main.py app/database.py
