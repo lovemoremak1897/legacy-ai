@@ -14,6 +14,24 @@ jobs:
   syntax-check:
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: legacy_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d legacy_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql+psycopg://ci:ci@localhost:5432/legacy_ci
+
     steps:
       - name: Get repository code
         uses: actions/checkout@v4
@@ -33,7 +51,9 @@ jobs:
           python -m compileall -q app
 
       - name: Test NEXUS imports
-        env:
-          DATABASE_URL: "postgresql+psycopg://ci:ci@localhost:5432/legacy_ci"
         run: |
           python -c "import app.nexus.models; import app.nexus.agents; import app.nexus.router; print('VELTRIC NEXUS imports successful')"
+
+      - name: Test PostgreSQL table creation
+        run: |
+          python -c "from app.database import init_db; from sqlalchemy import inspect; from app.database import engine; init_db(); tables = inspect(engine).get_table_names(); required = ['nexus_prospects', 'nexus_content_drafts', 'nexus_approval_requests', 'nexus_agent_runs']; missing = [t for t in required if t not in tables]; print('NEXUS tables:', [t for t in required if t in tables]); assert not missing, f'Missing tables: {missing}'; print('PostgreSQL table creation successful')"
