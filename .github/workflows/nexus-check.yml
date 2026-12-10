@@ -44,11 +44,14 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install fastapi "uvicorn[standard]" sqlalchemy "psycopg[binary]" alembic python-dotenv pydantic requests openai
-
+          pip install fastapi "uvicorn[standard]" sqlalchemy "psycopg[binary]" alembic python-dotenv pydantic requests openai pytest
+          
       - name: Check Python syntax
         run: |
           python -m compileall -q app
+
+      - name: Run NEXUS security tests
+        run: python -m pytest -q tests/test_nexus_security.py
 
       - name: Test NEXUS imports
         run: |
