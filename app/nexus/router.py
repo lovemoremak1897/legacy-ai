@@ -321,7 +321,6 @@ def list_approvals(db: Session = Depends(get_db)):
         for item in items
     ]
 
-
 @router.post("/approvals/{approval_id}/review")
 def review_approval(
     approval_id: int,
@@ -347,12 +346,13 @@ def review_approval(
         raise HTTPException(404, "Approval request not found.")
 
     if approval.status != "pending":
-        raise HTTPException(409, "This request has already been reviewed.")
+        raise HTTPException(
+            409,
+            "This request has already been reviewed."
+        )
 
-    approval.status = decision
-    approval.reviewed_by = "owner"
-    approval.review_notes = payload.notes
-    approval.reviewed_at = datetime.utcnow()
+    # Verify the linked content exists before recording approval.
+    content = None
 
     if approval.item_type == "content_draft":
         content = db.query(
@@ -361,13 +361,27 @@ def review_approval(
             models.ContentDraft.id == approval.item_id
         ).first()
 
-        if content:
-            content.status = decision
-            if decision == "approved":
-                content.approved_by = "owner"
-                content.approved_at = datetime.utcnow()
+        if not content:
+            raise HTTPException(
+                404,
+                "The content draft linked to this approval was not found."
+            )
+
+    # Record the owner's decision.
+    approval.status = decision
+    approval.reviewed_by = "owner"
+    approval.review_notes = payload.notes
+    approval.reviewed_at = datetime.utcnow()
+
+    if content:
+        content.status = decision
+
+        if decision == "approved":
+            content.approved_by = "owner"
+            content.approved_at = datetime.utcnow()
 
     db.commit()
+    db.refresh(approval)
 
     return {
         "approval_id": approval.id,
