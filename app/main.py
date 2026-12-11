@@ -18,7 +18,8 @@ from app.legacy_profile import LEGACY_PROFILE
 from app.memory import get_memories, save_memory
 from app.proactive import get_proactive_messages
 from app.scheduler import LegacyScheduler
-
+from app.nexus import models as nexus_models
+from app.nexus.router import router as nexus_router
 
 # =========================
 # ENV SETUP
@@ -41,6 +42,8 @@ WHATSAPP_VERIFY_TOKEN = (
 ).strip()
 
 app = FastAPI(title="LEGACY", version="1.3.1")
+
+app.include_router(nexus_router)
 
 print("WHATSAPP_TOKEN loaded:", bool(WHATSAPP_TOKEN))
 print("WHATSAPP_PHONE_NUMBER_ID loaded:", bool(WHATSAPP_PHONE_NUMBER_ID))
