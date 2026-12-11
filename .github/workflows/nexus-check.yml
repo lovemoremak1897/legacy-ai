@@ -51,7 +51,7 @@ jobs:
           python -m compileall -q app
 
       - name: Run NEXUS security tests
-        run: python -m pytest -q tests/test_nexus_security.py
+        run: python -m pytest -q tests
 
       - name: Test NEXUS imports
         run: |
