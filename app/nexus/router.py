@@ -8,7 +8,10 @@ from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
 from app.nexus import models
-from app.nexus.security import require_nexus_api_key
+from app.nexus.security import (
+    require_nexus_api_key,
+    require_nexus_owner_key,
+)
 from app.nexus.agents import (
     market_intelligence,
     score_prospect,
@@ -323,6 +326,7 @@ def list_approvals(db: Session = Depends(get_db)):
 def review_approval(
     approval_id: int,
     payload: ReviewRequest,
+    owner_authorised: bool = Depends(require_nexus_owner_key),
     db: Session = Depends(get_db),
 ):
     decision = payload.decision.lower()
