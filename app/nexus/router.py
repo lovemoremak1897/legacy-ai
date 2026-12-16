@@ -19,6 +19,7 @@ from app.nexus.agents import (
     create_marketing_content,
 )
 
+
 router = APIRouter(
     prefix="/api/v1/nexus",
     tags=["VELTRIC NEXUS"],
@@ -26,7 +27,9 @@ router = APIRouter(
 )
 
 
+# ============================================================
 # DATABASE SESSION
+# ============================================================
 
 def get_db():
     db = SessionLocal()
@@ -36,49 +39,58 @@ def get_db():
         db.close()
 
 
+# ============================================================
 # REQUEST SCHEMAS
+# ============================================================
 
 class ProspectCreate(BaseModel):
     company_name: str = Field(min_length=1, max_length=255)
-    industry: Optional[str] = None
-    contact_name: Optional[str] = None
-    contact_role: Optional[str] = None
-    email: Optional[str] = None
-    phone: Optional[str] = None
-    website: Optional[str] = None
-    location: Optional[str] = "Zimbabwe"
+    industry: Optional[str] = Field(default=None, max_length=120)
+    contact_name: Optional[str] = Field(default=None, max_length=255)
+    contact_role: Optional[str] = Field(default=None, max_length=150)
+    email: Optional[str] = Field(default=None, max_length=255)
+    phone: Optional[str] = Field(default=None, max_length=80)
+    website: Optional[str] = Field(default=None, max_length=500)
+    location: Optional[str] = Field(default="Zimbabwe", max_length=255)
     notes: Optional[str] = None
 
 
 class ContentCreate(BaseModel):
-    topic: str
-    platform: str = "Facebook"
-    audience: str = "Zimbabwean businesses"
+    topic: str = Field(min_length=1, max_length=255)
+    platform: str = Field(default="Facebook", max_length=80)
+    audience: str = Field(
+        default="Zimbabwean businesses",
+        max_length=255,
+    )
 
 
 class IntelligenceCreate(BaseModel):
-    industry: str
-    geography: str = "Zimbabwe"
+    industry: str = Field(min_length=1, max_length=120)
+    geography: str = Field(default="Zimbabwe", max_length=150)
     context: str = ""
 
 
 class ReviewRequest(BaseModel):
-    decision: str
+    decision: str = Field(min_length=1, max_length=20)
     notes: Optional[str] = None
 
 
+# ============================================================
 # HEALTH
+# ============================================================
 
 @router.get("/health")
 def nexus_health():
     return {
         "module": "VELTRIC NEXUS",
         "status": "operational",
-        "message": "NEXUS API is responding."
+        "message": "NEXUS API is responding.",
     }
 
 
+# ============================================================
 # DASHBOARD
+# ============================================================
 
 @router.get("/dashboard")
 def nexus_dashboard(db: Session = Depends(get_db)):
@@ -97,7 +109,9 @@ def nexus_dashboard(db: Session = Depends(get_db)):
     }
 
 
+# ============================================================
 # PROSPECT MANAGEMENT
+# ============================================================
 
 @router.post("/leads")
 def create_prospect(
@@ -105,23 +119,31 @@ def create_prospect(
     db: Session = Depends(get_db),
 ):
     prospect = models.Prospect(**payload.dict())
-    db.add(prospect)
-    db.commit()
-    db.refresh(prospect)
+
+    try:
+        db.add(prospect)
+        db.commit()
+        db.refresh(prospect)
+
+    except Exception:
+        db.rollback()
+        raise
 
     return {
         "id": prospect.id,
         "company_name": prospect.company_name,
         "status": prospect.status,
-        "message": "Prospect saved successfully."
+        "message": "Prospect saved successfully.",
     }
 
 
 @router.get("/leads")
 def list_prospects(db: Session = Depends(get_db)):
-    prospects = db.query(models.Prospect).order_by(
-        models.Prospect.created_at.desc()
-    ).all()
+    prospects = (
+        db.query(models.Prospect)
+        .order_by(models.Prospect.created_at.desc())
+        .all()
+    )
 
     return [
         {
@@ -144,9 +166,11 @@ def score_lead(
     lead_id: int,
     db: Session = Depends(get_db),
 ):
-    prospect = db.query(models.Prospect).filter(
-        models.Prospect.id == lead_id
-    ).first()
+    prospect = (
+        db.query(models.Prospect)
+        .filter(models.Prospect.id == lead_id)
+        .first()
+    )
 
     if not prospect:
         raise HTTPException(404, "Prospect not found.")
@@ -163,21 +187,29 @@ def score_lead(
     prospect.score = result["score"]
     prospect.status = result["priority"]
 
-    db.commit()
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
 
     return result
 
 
+# ============================================================
 # SALES OUTREACH DRAFTS
+# ============================================================
 
 @router.post("/leads/{lead_id}/draft-outreach")
 def create_outreach_draft(
     lead_id: int,
     db: Session = Depends(get_db),
 ):
-    prospect = db.query(models.Prospect).filter(
-        models.Prospect.id == lead_id
-    ).first()
+    prospect = (
+        db.query(models.Prospect)
+        .filter(models.Prospect.id == lead_id)
+        .first()
+    )
 
     if not prospect:
         raise HTTPException(404, "Prospect not found.")
@@ -199,30 +231,39 @@ def create_outreach_draft(
         status="draft",
     )
 
-    db.add(content)
-    db.commit()
-    db.refresh(content)
+    try:
+        db.add(content)
+        db.flush()
 
-    approval = models.ApprovalRequest(
-        item_type="content_draft",
-        item_id=content.id,
-        requested_action="review_sales_outreach",
-        status="pending",
-    )
+        approval = models.ApprovalRequest(
+            item_type="content_draft",
+            item_id=content.id,
+            requested_action="review_sales_outreach",
+            status="pending",
+        )
 
-    db.add(approval)
-    db.commit()
+        db.add(approval)
+        db.commit()
+        db.refresh(content)
+        db.refresh(approval)
+
+    except Exception:
+        db.rollback()
+        raise
 
     return {
         "draft_id": content.id,
+        "approval_id": approval.id,
         "company": prospect.company_name,
         "status": "draft",
         "approval_required": True,
-        "message": "Outreach drafted. Nothing has been sent."
+        "message": "Outreach drafted. Nothing has been sent.",
     }
 
 
+# ============================================================
 # MARKETING CONTENT
+# ============================================================
 
 @router.post("/content/draft")
 def create_content_draft(
@@ -243,22 +284,29 @@ def create_content_draft(
         status="draft",
     )
 
-    db.add(content)
-    db.commit()
-    db.refresh(content)
+    try:
+        db.add(content)
+        db.flush()
 
-    approval = models.ApprovalRequest(
-        item_type="content_draft",
-        item_id=content.id,
-        requested_action="review_marketing_content",
-        status="pending",
-    )
+        approval = models.ApprovalRequest(
+            item_type="content_draft",
+            item_id=content.id,
+            requested_action="review_marketing_content",
+            status="pending",
+        )
 
-    db.add(approval)
-    db.commit()
+        db.add(approval)
+        db.commit()
+        db.refresh(content)
+        db.refresh(approval)
+
+    except Exception:
+        db.rollback()
+        raise
 
     return {
         "draft_id": content.id,
+        "approval_id": approval.id,
         "platform": payload.platform,
         "status": "draft",
         "approval_required": True,
@@ -266,7 +314,9 @@ def create_content_draft(
     }
 
 
+# ============================================================
 # MARKET INTELLIGENCE
+# ============================================================
 
 @router.post("/intelligence/research")
 def research_market(
@@ -287,9 +337,14 @@ def research_market(
         findings=report_text,
     )
 
-    db.add(report)
-    db.commit()
-    db.refresh(report)
+    try:
+        db.add(report)
+        db.commit()
+        db.refresh(report)
+
+    except Exception:
+        db.rollback()
+        raise
 
     return {
         "report_id": report.id,
@@ -299,15 +354,17 @@ def research_market(
     }
 
 
+# ============================================================
 # APPROVAL MANAGEMENT
+# ============================================================
 
 @router.get("/approvals")
 def list_approvals(db: Session = Depends(get_db)):
-    items = db.query(
-        models.ApprovalRequest
-    ).order_by(
-        models.ApprovalRequest.created_at.desc()
-    ).all()
+    items = (
+        db.query(models.ApprovalRequest)
+        .order_by(models.ApprovalRequest.created_at.desc())
+        .all()
+    )
 
     return [
         {
@@ -321,6 +378,11 @@ def list_approvals(db: Session = Depends(get_db)):
         for item in items
     ]
 
+
+# ============================================================
+# OWNER-ONLY APPROVAL REVIEW
+# ============================================================
+
 @router.post("/approvals/{approval_id}/review")
 def review_approval(
     approval_id: int,
@@ -328,65 +390,92 @@ def review_approval(
     owner_authorised: bool = Depends(require_nexus_owner_key),
     db: Session = Depends(get_db),
 ):
-    decision = payload.decision.lower()
+    decision = payload.decision.strip().lower()
 
     if decision not in ("approved", "rejected"):
         raise HTTPException(
-            400,
-            "Decision must be approved or rejected."
+            status_code=400,
+            detail="Decision must be approved or rejected.",
         )
 
-    approval = db.query(
-        models.ApprovalRequest
-    ).filter(
-        models.ApprovalRequest.id == approval_id
-    ).first()
-
-    if not approval:
-        raise HTTPException(404, "Approval request not found.")
-
-    if approval.status != "pending":
-        raise HTTPException(
-            409,
-            "This request has already been reviewed."
+    try:
+        # Lock the approval record to prevent concurrent reviews.
+        approval = (
+            db.query(models.ApprovalRequest)
+            .filter(models.ApprovalRequest.id == approval_id)
+            .with_for_update()
+            .first()
         )
 
-    # Verify the linked content exists before recording approval.
-    content = None
+        if not approval:
+            raise HTTPException(
+                status_code=404,
+                detail="Approval request not found.",
+            )
 
-    if approval.item_type == "content_draft":
-        content = db.query(
-            models.ContentDraft
-        ).filter(
-            models.ContentDraft.id == approval.item_id
-        ).first()
+        if approval.status != "pending":
+            raise HTTPException(
+                status_code=409,
+                detail="This request has already been reviewed.",
+            )
+
+        # Only content draft approvals are currently supported.
+        if approval.item_type != "content_draft":
+            raise HTTPException(
+                status_code=400,
+                detail="Unsupported approval item type.",
+            )
+
+        # Lock and verify the linked content.
+        content = (
+            db.query(models.ContentDraft)
+            .filter(models.ContentDraft.id == approval.item_id)
+            .with_for_update()
+            .first()
+        )
 
         if not content:
             raise HTTPException(
-                404,
-                "The content draft linked to this approval was not found."
+                status_code=404,
+                detail="Linked content draft not found.",
             )
 
-    # Record the owner's decision.
-    approval.status = decision
-    approval.reviewed_by = "owner"
-    approval.review_notes = payload.notes
-    approval.reviewed_at = datetime.utcnow()
+        if content.status != "draft":
+            raise HTTPException(
+                status_code=409,
+                detail="Content draft is no longer awaiting approval.",
+            )
 
-    if content:
+        now = datetime.utcnow()
+
+        # Record the owner's decision.
+        approval.status = decision
+        approval.reviewed_by = "owner"
+        approval.review_notes = payload.notes
+        approval.reviewed_at = now
+
         content.status = decision
 
         if decision == "approved":
             content.approved_by = "owner"
-            content.approved_at = datetime.utcnow()
+            content.approved_at = now
 
-    db.commit()
-    db.refresh(approval)
+        # Save both updates in one database transaction.
+        db.commit()
+        db.refresh(approval)
 
-    return {
-        "approval_id": approval.id,
-        "decision": decision,
-        "message": (
-            "Approval recorded. This does not publish or send anything."
-        ),
-    }
+        return {
+            "approval_id": approval.id,
+            "decision": decision,
+            "message": (
+                "Approval recorded. Nothing has been published or sent."
+            ),
+        }
+
+    except HTTPException:
+        db.rollback()
+        raise
+
+    except Exception:
+        db.rollback()
+        raise
