@@ -5,5 +5,5 @@ psycopg[binary]
 alembic
 python-dotenv
 pydantic
-requests
+requests>=2.31.0
 openai
