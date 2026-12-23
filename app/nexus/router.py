@@ -1,6 +1,7 @@
 
 from datetime import datetime
-from typing import Optional
+import os
+from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -12,7 +13,9 @@ from app.nexus.security import (
     require_nexus_api_key,
     require_nexus_owner_key,
 )
-from app.intelligence.core import ask as intelligence_ask, get_catalog, get_health
+from app.intelligence.core import (
+    ask as intelligence_ask, get_catalog, get_health, review_model_available,
+)
 from app.nexus.agents import (
     market_intelligence,
     score_prospect,
@@ -79,7 +82,7 @@ class ReviewRequest(BaseModel):
 class IntelligenceRequest(BaseModel):
     prompt: str = Field(min_length=1, max_length=20000)
     task: str = Field(default="general", pattern="^(general|reasoning|coding|creative|business|fast)$")
-    preferred_provider: Optional[str] = Field(default=None, max_length=40)
+    preferred_provider: Optional[Literal["openai"]] = None
     max_tokens: int = Field(default=1800, ge=64, le=8192)
     verify: bool = False
 
@@ -124,21 +127,23 @@ def intelligence_complete(
             max_tokens=payload.max_tokens,
         )
         review = None
+        review_error = None
         if payload.verify:
-            alternatives = [x for x in get_catalog() if x["configured"] and x["provider"] != result["provider"]]
-            if alternatives:
-                reviewer = alternatives[0]["provider"]
-                review = intelligence_ask(
-                    "Independently review the following draft. Identify factual claims that are unsupported, missing assumptions, reasoning gaps, safety issues and concrete corrections. Do not rewrite the whole answer unless necessary. If it is sound, say so and explain any remaining uncertainty.\n\nORIGINAL REQUEST:\n"
-                    + payload.prompt + "\n\nDRAFT TO REVIEW:\n" + result["text"],
-                    task="reasoning",
-                    preferred_provider=reviewer,
-                    exclude_providers=[result["provider"]],
-                    max_tokens=min(payload.max_tokens, 1200),
-                )
-                result["verification"] = {"status": "reviewed", "provider": review["provider"], "model": review["model"], "review": review["text"]}
+            if review_model_available():
+                try:
+                    review = intelligence_ask(
+                        "Review this draft critically. Identify unsupported factual claims, missing assumptions, reasoning gaps, safety issues and concrete corrections. Do not assume the draft is correct.\n\nORIGINAL REQUEST:\n"
+                        + payload.prompt + "\n\nDRAFT TO REVIEW:\n" + result["text"],
+                        task="verification",
+                        model_override=os.getenv("OPENAI_REVIEW_MODEL"),
+                        max_tokens=min(payload.max_tokens, 1200),
+                    )
+                    result["verification"] = {"status": "reviewed_by_separate_model", "provider": "openai", "model": review["model"], "review": review["text"]}
+                except Exception as review_exc:
+                    review_error = type(review_exc).__name__
+                    result["verification"] = {"status": "review_failed", "reason": "The primary response is available, but the optional review model failed."}
             else:
-                result["verification"] = {"status": "unavailable", "reason": "A second configured provider is required for independent review."}
+                result["verification"] = {"status": "unavailable", "reason": "Set OPENAI_REVIEW_MODEL to a distinct, tested model ID to enable a second-model review."}
         run.status = "completed"
         run.output_summary = result["text"][:2000]
         run.finished_at = datetime.utcnow()
@@ -155,6 +160,11 @@ def intelligence_complete(
                 status="completed", latency_ms=review["latency_ms"],
                 input_tokens=_usage_count(review.get("usage", {}), "input"),
                 output_tokens=_usage_count(review.get("usage", {}), "output"),
+            ))
+        elif review_error:
+            db.add(models.ModelCall(
+                provider="openai", model=os.getenv("OPENAI_REVIEW_MODEL", "unknown"),
+                task_type="verification", status="failed", error_type=review_error,
             ))
         db.commit()
         return {"run_id": run.id, **result}

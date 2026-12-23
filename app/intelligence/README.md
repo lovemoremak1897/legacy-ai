@@ -1,36 +1,29 @@
-# LEGACY Intelligence Core
+# LEGACY Intelligence Core (OpenAI-first)
 
-The gateway supports OpenAI-compatible chat-completions providers (OpenAI, Moonshot/Kimi and DeepSeek), Anthropic Messages, and Google Gemini generateContent. It uses environment-configured model IDs so provider model changes do not require code changes.
+The current release uses OpenAI Responses API only. Other providers are intentionally not enabled in this phase; the interface remains isolated so they can be introduced later after separate compatibility and reliability testing.
 
-## Configuration
+## Required configuration
 
-Set at least one provider key in the deployment environment. See the root `.env.example` for all supported variables. Never commit `.env`, `test_env.env`, credentials, database files or runtime data.
+- `OPENAI_API_KEY`: API credential. Store it in Render environment settings, never in Git.
+- `OPENAI_MODEL`: primary model ID. Current deployment choice: `gpt-6.2-sol`.
+- `OPENAI_REVIEW_MODEL`: optional distinct model ID used for second-model review. Leave blank until confirmed available to the API account. A review is not an external fact check and does not guarantee correctness.
 
-## API
+See `.env.example` for timeout, retry, circuit-breaker and context limits.
 
-All endpoints below are protected by the existing `NEXUS_API_KEY` header (`X-NEXUS-API-Key`).
+## Reliability behavior
 
-- `GET /api/v1/nexus/ai/status` — readiness and configured provider names; never returns keys.
-- `GET /api/v1/nexus/ai/models` — provider/model catalogue.
-- `GET /api/v1/nexus/ai/metrics` — observed calls, latency, success/failure, fallback and token totals; no invented cost estimates.
-- `GET /api/v1/nexus/ai/metrics` — observed calls, latency, success/failure, fallback and token totals; no invented cost estimates.
-- `POST /api/v1/nexus/ai/complete` — task-aware generation and fallback. Optional `X-NEXUS-API-Key` is required as for all NEXUS routes.
+- Retries only transient connection/time-out, HTTP 429 and HTTP 5xx failures, with bounded exponential backoff and jitter.
+- Does not retry ordinary client errors.
+- Opens a process-local circuit breaker after repeated failed calls. The breaker is per application process; it is not a distributed coordination mechanism.
+- Bounds prompt length, memory count, memory item size and output tokens.
+- Uses Responses API with `store: false`.
+- Does not expose provider error bodies or credentials to API clients.
+- Emits model, latency, token usage and outcome telemetry through NEXUS model-call records. Cost is not estimated without a verified price table.
 
-Set `"verify": true` in the request body to ask a second configured provider for an independent critique. This is a review aid, not a guarantee of factual correctness. It adds latency and provider usage.
+## Verification and execution safety
 
-Set `"verify": true` in the request body to ask a second configured provider for an independent critique. This is a review aid, not a guarantee of factual correctness. It adds latency and provider usage.
+`verify=true` requests a critical review only when `OPENAI_REVIEW_MODEL` is set to a model ID different from the primary. Otherwise the API explicitly reports verification as unavailable. A second-model review is a quality-control aid, not proof that claims are true. External actions remain subject to existing NEXUS approval gates. A generated draft, approval, or plan must never be reported as a sent message, published post, or completed business action.
 
-Example body:
+## Release checks
 
-```json
-{"prompt":"Create a practical maintenance-contract sales plan.","task":"business","max_tokens":1200,"verify":false}
-```
-
-Supported tasks: `general`, `reasoning`, `coding`, `creative`, `business`, `fast`. Routing uses a deterministic preference order and falls back to the next configured provider on errors. A preferred provider is tried first when configured.
-
-## Important limits
-
-- A configured provider is not proof that its key, account, model entitlement, billing or network access works. Make a real test request after deployment.
-- Usage metadata is returned when the provider supplies it. Costs are not fabricated; reliable cost reporting requires a maintained price table per model.
-- This release provides optional independent second-model critique, but not consensus voting or automatic answer rewriting. It does not perform web research, tool execution, publishing, WhatsApp sending or payments. Those require separate audited workflows and owner approval gates.
-- Provider SDK/API behaviour changes. Keep model IDs configurable and test provider adapters before changing production defaults.
+Run `python -m compileall -q app` and `python -m pytest -q tests app/nexus/tests`. CI additionally imports the app and checks the PostgreSQL schema. No live API call is made in CI; verify API connectivity in staging before production deployment.
