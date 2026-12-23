@@ -479,3 +479,76 @@ def review_approval(
     except Exception:
         db.rollback()
         raise
+
+
+# ============================================================
+# COMMAND CENTRE READ APIs
+# ============================================================
+
+@router.get("/content")
+def list_content(db: Session = Depends(get_db)):
+    items = (
+        db.query(models.ContentDraft)
+        .order_by(models.ContentDraft.created_at.desc())
+        .limit(100)
+        .all()
+    )
+    return [
+        {
+            "id": item.id,
+            "title": item.title,
+            "platform": item.platform,
+            "content_type": item.content_type,
+            "content": item.content,
+            "status": item.status,
+            "created_at": item.created_at,
+            "approved_at": item.approved_at,
+        }
+        for item in items
+    ]
+
+
+@router.get("/intelligence")
+def list_intelligence(db: Session = Depends(get_db)):
+    items = (
+        db.query(models.IntelligenceReport)
+        .order_by(models.IntelligenceReport.created_at.desc())
+        .limit(50)
+        .all()
+    )
+    return [
+        {
+            "id": item.id,
+            "title": item.title,
+            "industry": item.industry,
+            "geography": item.geography,
+            "summary": item.summary,
+            "created_at": item.created_at,
+        }
+        for item in items
+    ]
+
+
+@router.get("/agents/runs")
+def list_agent_runs(db: Session = Depends(get_db)):
+    items = (
+        db.query(models.AgentRun)
+        .order_by(models.AgentRun.created_at.desc())
+        .limit(100)
+        .all()
+    )
+    return [
+        {
+            "id": item.id,
+            "agent_name": item.agent_name,
+            "task_type": item.task_type,
+            "status": item.status,
+            "input_summary": item.input_summary,
+            "output_summary": item.output_summary,
+            "error_message": item.error_message,
+            "started_at": item.started_at,
+            "finished_at": item.finished_at,
+            "created_at": item.created_at,
+        }
+        for item in items
+    ]
