@@ -1,1 +1,0 @@
-"""LEGACY Intelligence Core."""
