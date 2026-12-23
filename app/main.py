@@ -20,6 +20,7 @@ from app.proactive import get_proactive_messages
 from app.scheduler import LegacyScheduler
 from app.nexus import models as nexus_models
 from app.nexus.router import router as nexus_router
+from app.nexus.ui import get_command_centre
 
 # =========================
 # ENV SETUP
@@ -44,6 +45,11 @@ WHATSAPP_VERIFY_TOKEN = (
 app = FastAPI(title="LEGACY", version="1.3.1")
 
 app.include_router(nexus_router)
+
+@app.get("/nexus", include_in_schema=False)
+def nexus_command_centre():
+    """Serve the NEXUS Command Centre; data APIs remain key-protected."""
+    return get_command_centre()
 
 print("WHATSAPP_TOKEN loaded:", bool(WHATSAPP_TOKEN))
 print("WHATSAPP_PHONE_NUMBER_ID loaded:", bool(WHATSAPP_PHONE_NUMBER_ID))
