@@ -93,3 +93,20 @@ class AgentRun(Base):
     started_at = Column(DateTime, nullable=True)
     finished_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class ModelCall(Base):
+    """Operational telemetry for AI calls; never stores prompts or credentials."""
+    __tablename__ = "nexus_model_calls"
+
+    id = Column(Integer, primary_key=True, index=True)
+    provider = Column(String(80), nullable=False, index=True)
+    model = Column(String(160), nullable=False)
+    task_type = Column(String(80), nullable=False, index=True)
+    status = Column(String(40), nullable=False)
+    latency_ms = Column(Integer, nullable=True)
+    input_tokens = Column(Integer, nullable=True)
+    output_tokens = Column(Integer, nullable=True)
+    fallback_used = Column(Integer, default=0, nullable=False)
+    error_type = Column(String(120), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
