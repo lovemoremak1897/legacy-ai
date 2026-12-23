@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - veltric-nexus-integration
+      - intelligence-core-upgrade
   pull_request:
     branches:
       - main
