@@ -12,6 +12,7 @@ from app.nexus.security import (
     require_nexus_api_key,
     require_nexus_owner_key,
 )
+from app.intelligence.core import ask as intelligence_ask, get_catalog, get_health
 from app.nexus.agents import (
     market_intelligence,
     score_prospect,
@@ -75,9 +76,132 @@ class ReviewRequest(BaseModel):
     notes: Optional[str] = None
 
 
+class IntelligenceRequest(BaseModel):
+    prompt: str = Field(min_length=1, max_length=20000)
+    task: str = Field(default="general", pattern="^(general|reasoning|coding|creative|business|fast)$")
+    preferred_provider: Optional[str] = Field(default=None, max_length=40)
+    max_tokens: int = Field(default=1800, ge=64, le=8192)
+    verify: bool = False
+
+
 # ============================================================
 # HEALTH
 # ============================================================
+
+@router.get("/ai/status")
+def intelligence_status():
+    """Provider readiness without exposing credentials."""
+    return get_health()
+
+
+@router.get("/ai/models")
+def intelligence_models():
+    """Configured provider/model catalogue; model IDs are environment-driven."""
+    return {"models": get_catalog()}
+
+
+@router.post("/ai/complete")
+def intelligence_complete(
+    payload: IntelligenceRequest,
+    db: Session = Depends(get_db),
+):
+    """Run a task through the gateway, optionally request an independent review, and audit telemetry."""
+    run = models.AgentRun(
+        agent_name="intelligence_core",
+        task_type=payload.task,
+        status="running",
+        input_summary=payload.prompt[:1000],
+        started_at=datetime.utcnow(),
+    )
+    db.add(run)
+    db.commit()
+    db.refresh(run)
+    try:
+        result = intelligence_ask(
+            payload.prompt,
+            task=payload.task,
+            preferred_provider=payload.preferred_provider,
+            max_tokens=payload.max_tokens,
+        )
+        review = None
+        if payload.verify:
+            alternatives = [x for x in get_catalog() if x["configured"] and x["provider"] != result["provider"]]
+            if alternatives:
+                reviewer = alternatives[0]["provider"]
+                review = intelligence_ask(
+                    "Independently review the following draft. Identify factual claims that are unsupported, missing assumptions, reasoning gaps, safety issues and concrete corrections. Do not rewrite the whole answer unless necessary. If it is sound, say so and explain any remaining uncertainty.\n\nORIGINAL REQUEST:\n"
+                    + payload.prompt + "\n\nDRAFT TO REVIEW:\n" + result["text"],
+                    task="reasoning",
+                    preferred_provider=reviewer,
+                    exclude_providers=[result["provider"]],
+                    max_tokens=min(payload.max_tokens, 1200),
+                )
+                result["verification"] = {"status": "reviewed", "provider": review["provider"], "model": review["model"], "review": review["text"]}
+            else:
+                result["verification"] = {"status": "unavailable", "reason": "A second configured provider is required for independent review."}
+        run.status = "completed"
+        run.output_summary = result["text"][:2000]
+        run.finished_at = datetime.utcnow()
+        db.add(models.ModelCall(
+            provider=result["provider"], model=result["model"], task_type=payload.task,
+            status="completed", latency_ms=result["latency_ms"],
+            input_tokens=_usage_count(result.get("usage", {}), "input"),
+            output_tokens=_usage_count(result.get("usage", {}), "output"),
+            fallback_used=1 if result["fallback_used"] else 0,
+        ))
+        if review:
+            db.add(models.ModelCall(
+                provider=review["provider"], model=review["model"], task_type="verification",
+                status="completed", latency_ms=review["latency_ms"],
+                input_tokens=_usage_count(review.get("usage", {}), "input"),
+                output_tokens=_usage_count(review.get("usage", {}), "output"),
+            ))
+        db.commit()
+        return {"run_id": run.id, **result}
+    except Exception as exc:
+        db.rollback()
+        failed = db.query(models.AgentRun).filter(models.AgentRun.id == run.id).first()
+        if failed:
+            failed.status = "failed"
+            failed.error_message = type(exc).__name__
+            failed.finished_at = datetime.utcnow()
+            db.add(models.ModelCall(
+                provider="gateway", model="unknown", task_type=payload.task,
+                status="failed", error_type=type(exc).__name__,
+            ))
+            db.commit()
+        raise HTTPException(status_code=503, detail="Intelligence core could not complete the request. Check provider configuration and availability.") from exc
+
+
+def _usage_count(usage: dict, direction: str) -> Optional[int]:
+    keys = ("input_tokens", "prompt_tokens") if direction == "input" else ("output_tokens", "completion_tokens", "candidatesTokenCount")
+    for key in keys:
+        value = usage.get(key)
+        if isinstance(value, int):
+            return value
+    return None
+
+
+@router.get("/ai/metrics")
+def intelligence_metrics(db: Session = Depends(get_db)):
+    """Return observed operational metrics; costs are intentionally not guessed."""
+    calls = db.query(models.ModelCall).order_by(models.ModelCall.created_at.desc()).limit(500).all()
+    total = len(calls)
+    completed = sum(1 for call in calls if call.status == "completed")
+    return {
+        "sample_size": total,
+        "successful_calls": completed,
+        "failed_calls": total - completed,
+        "success_rate_percent": round((completed / total) * 100, 1) if total else None,
+        "fallback_calls": sum(1 for call in calls if call.fallback_used),
+        "observed_latency_ms_average": round(sum(c.latency_ms for c in calls if c.latency_ms is not None) / max(1, sum(1 for c in calls if c.latency_ms is not None))) if any(c.latency_ms is not None for c in calls) else None,
+        "token_usage": {
+            "input": sum(c.input_tokens or 0 for c in calls),
+            "output": sum(c.output_tokens or 0 for c in calls),
+        },
+        "cost_reporting": "not_available_without_verified_model_price_table",
+    }
+
 
 @router.get("/health")
 def nexus_health():
